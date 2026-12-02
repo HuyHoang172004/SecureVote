@@ -1,0 +1,40 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+local.properties
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Java / Android
+.gradle/
+.gradle-cache/
+**/build/
+**/target/
+*.class
+*.apk
+*.aab
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite
+*.sqlite3
+# Node / other
+node_modules/
+dist/
+# Local logs and generated evidence; add only reviewed, redacted reports explicitly
+*.log
+tests/evidence/generated/

@@ -1,0 +1,41 @@
+{
+  "aid_hex": "F05356010002",
+  "card_ref": "demo-card-01",
+  "applet_version": "1.0.0",
+  "version_hex": "010000",
+  "example_card_id_hex": "0102030405060708",
+  "challenge_hex": "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F",
+  "commands": {
+    "select": "00A4040006F0535601000200",
+    "version": "8010000000",
+    "card_id": "8070000000",
+    "echo": "8071000020000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F20"
+  },
+  "expected": {
+    "version_response": "0100009000",
+    "example_card_id_response": "01020304050607089000",
+    "echo_response": "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F9000"
+  },
+  "negative": {
+    "bad_ins": {
+      "command": "807F000000",
+      "sw": "6D00"
+    },
+    "bad_cla": {
+      "command": "9010000000",
+      "sw": "6E00"
+    },
+    "bad_p1": {
+      "command": "8010010000",
+      "sw": "6A86"
+    },
+    "bad_echo_length": {
+      "command": "807100001F000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E20",
+      "sw": "6700"
+    },
+    "bad_aid": {
+      "command": "00A4040006F053560100FF00",
+      "sw_not": "9000"
+    }
+  }
+}
